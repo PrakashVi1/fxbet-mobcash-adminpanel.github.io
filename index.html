@@ -25,7 +25,7 @@
       <div class="text-center space-y-1">
         <div class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-amber-300 bg-amber-500/15 px-3 py-1 rounded-full">Admin</div>
         <h1 class="text-xl font-extrabold text-white pt-1">FXBET MOB CASH Admin</h1>
-        <p class="text-xs text-slate-400">Manage agent accounts, balances &amp; status</p>
+        <p class="text-xs text-slate-400">Master / Sub agents • Commission approve • Balances</p>
       </div>
       <form id="admin-login-form" class="space-y-3">
         <div>
@@ -53,7 +53,7 @@
     <header class="sticky top-0 z-20 bg-slate-950/95 backdrop-blur border-b border-slate-800 px-4 py-3 flex items-center justify-between">
       <div>
         <h1 class="text-base font-extrabold text-white">Mob Cash Admin</h1>
-        <p class="text-[11px] text-slate-400">Agents • Balances • Controls</p>
+        <p class="text-[11px] text-slate-400">Master • Sub • Commission Approve</p>
       </div>
       <div class="flex items-center gap-2">
         <button type="button" id="btn-refresh" class="text-xs font-bold px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600">↻ Refresh</button>
@@ -62,28 +62,32 @@
     </header>
 
     <main class="flex-1 p-4 max-w-5xl mx-auto w-full space-y-4 pb-10">
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
         <div class="rounded-2xl bg-slate-900 border border-slate-700 p-3.5">
           <div class="text-[11px] text-slate-400 font-semibold">Total Agents</div>
           <div id="stat-agents" class="text-2xl font-extrabold text-white mt-1">0</div>
         </div>
-        <div class="rounded-2xl bg-slate-900 border border-slate-700 p-3.5">
-          <div class="text-[11px] text-slate-400 font-semibold">Active</div>
-          <div id="stat-active" class="text-2xl font-extrabold text-emerald-400 mt-1">0</div>
+        <div class="rounded-2xl bg-slate-900 border border-amber-700/40 p-3.5">
+          <div class="text-[11px] text-amber-400/90 font-semibold">Masters</div>
+          <div id="stat-masters" class="text-2xl font-extrabold text-amber-300 mt-1">0</div>
+        </div>
+        <div class="rounded-2xl bg-slate-900 border border-sky-700/40 p-3.5">
+          <div class="text-[11px] text-sky-400/90 font-semibold">Sub Agents</div>
+          <div id="stat-subs" class="text-2xl font-extrabold text-sky-300 mt-1">0</div>
         </div>
         <div class="rounded-2xl bg-slate-900 border border-slate-700 p-3.5">
           <div class="text-[11px] text-slate-400 font-semibold">Total Mob Cash</div>
           <div id="stat-balance" class="text-lg font-extrabold text-sky-300 mt-1">0</div>
         </div>
         <div class="rounded-2xl bg-slate-900 border border-slate-700 p-3.5">
-          <div class="text-[11px] text-slate-400 font-semibold">Total Commission</div>
-          <div id="stat-comm" class="text-lg font-extrabold text-amber-300 mt-1">0</div>
+          <div class="text-[11px] text-slate-400 font-semibold">Pending Comm</div>
+          <div id="stat-pending-comm" class="text-lg font-extrabold text-rose-300 mt-1">0</div>
         </div>
       </div>
 
       <!-- CREATE AGENT -->
       <section class="rounded-2xl bg-slate-900 border border-emerald-700/50 p-4 space-y-3">
-        <h2 class="text-sm font-extrabold text-emerald-300">➕ Create / Register New Agent</h2>
+        <h2 class="text-sm font-extrabold text-emerald-300">➕ Create Agent (Master / Sub)</h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
           <div>
             <label class="text-[11px] text-slate-400 font-semibold">Username *</label>
@@ -94,6 +98,19 @@
             <label class="text-[11px] text-slate-400 font-semibold">Password *</label>
             <input id="new-pass" type="text" placeholder="Min 4 chars" autocomplete="off"
               class="w-full mt-0.5 rounded-xl bg-slate-800 border border-slate-600 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400" />
+          </div>
+          <div>
+            <label class="text-[11px] text-slate-400 font-semibold">Role *</label>
+            <select id="new-role" class="w-full mt-0.5 rounded-xl bg-slate-800 border border-slate-600 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400">
+              <option value="sub">Sub Agent (5% / 2%)</option>
+              <option value="master">Master Agent (8% / 3%)</option>
+            </select>
+          </div>
+          <div id="new-master-wrap">
+            <label class="text-[11px] text-slate-400 font-semibold">Parent Master ID (Sub only)</label>
+            <input id="new-master-id" type="text" placeholder="e.g. Prakash"
+              class="w-full mt-0.5 rounded-xl bg-slate-800 border border-slate-600 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400" />
+            <p class="text-[10px] text-slate-500 mt-1">Sub Agent මෙම Master යටතට බැඳේ</p>
           </div>
           <div>
             <label class="text-[11px] text-slate-400 font-semibold">Start Balance (LKR)</label>
@@ -110,7 +127,7 @@
             <input id="new-phone" type="text" placeholder="Optional"
               class="w-full mt-0.5 rounded-xl bg-slate-800 border border-slate-600 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400" />
           </div>
-          <div class="flex items-end">
+          <div class="flex items-end sm:col-span-2 lg:col-span-1">
             <button type="button" id="btn-create" class="w-full rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.98] text-white text-sm font-extrabold py-2.5 shadow">
               Create Agent
             </button>
@@ -119,12 +136,35 @@
         <p id="create-msg" class="hidden text-xs font-bold px-1"></p>
       </section>
 
+      <!-- COMMISSION APPROVALS -->
+      <section class="rounded-2xl bg-slate-900 border border-rose-700/40 p-4 space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h2 class="text-sm font-extrabold text-rose-300">💸 Commission Withdrawal Requests</h2>
+          <div class="flex gap-1.5">
+            <button type="button" data-comm-filter="all" class="comm-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-200 border border-slate-600">All</button>
+            <button type="button" data-comm-filter="master" class="comm-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-amber-200 border border-amber-700/50">Master</button>
+            <button type="button" data-comm-filter="sub" class="comm-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-sky-200 border border-sky-700/50">Sub</button>
+          </div>
+        </div>
+        <p class="text-[11px] text-slate-500">Pending salary/commission requests — Confirm හෝ Reject කරන්න. Reject කළොත් commission balance ආපසු agent ට යයි.</p>
+        <div id="comm-requests-list" class="space-y-2.5 max-h-96 overflow-y-auto">
+          <div class="text-center text-slate-500 text-sm py-6">No pending requests.</div>
+        </div>
+      </section>
+
       <!-- AGENTS LIST -->
       <section class="rounded-2xl bg-slate-900 border border-slate-700 p-4 space-y-3">
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <h2 class="text-sm font-extrabold text-white">All Agents</h2>
-          <input id="search-agent" type="search" placeholder="Search username…"
-            class="rounded-lg bg-slate-800 border border-slate-600 px-3 py-1.5 text-xs text-white w-44 focus:outline-none focus:border-amber-400" />
+          <div class="flex items-center gap-2 flex-wrap">
+            <div class="flex gap-1">
+              <button type="button" data-agent-filter="all" class="agent-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500/20 text-amber-200 border border-amber-500/40">All</button>
+              <button type="button" data-agent-filter="master" class="agent-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300 border border-slate-600">Master</button>
+              <button type="button" data-agent-filter="sub" class="agent-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300 border border-slate-600">Sub</button>
+            </div>
+            <input id="search-agent" type="search" placeholder="Search username…"
+              class="rounded-lg bg-slate-800 border border-slate-600 px-3 py-1.5 text-xs text-white w-40 focus:outline-none focus:border-amber-400" />
+          </div>
         </div>
         <div id="agents-list" class="space-y-3">
           <div class="text-center text-slate-500 text-sm py-8">Login to load agents…</div>
@@ -158,12 +198,33 @@
           </select>
         </div>
         <div>
-          <label class="text-[11px] text-slate-400 font-semibold">Mob Cash Balance</label>
-          <input id="edit-balance" type="number" step="any" class="w-full mt-0.5 rounded-xl bg-slate-800 border border-slate-600 px-3 py-2 text-sm text-white" />
+          <label class="text-[11px] text-slate-400 font-semibold">Role</label>
+          <select id="edit-role" class="w-full mt-0.5 rounded-xl bg-slate-800 border border-slate-600 px-3 py-2 text-sm text-white">
+            <option value="sub">Sub Agent</option>
+            <option value="master">Master Agent</option>
+          </select>
         </div>
         <div>
-          <label class="text-[11px] text-slate-400 font-semibold">Commission Balance</label>
-          <input id="edit-comm" type="number" step="any" class="w-full mt-0.5 rounded-xl bg-slate-800 border border-slate-600 px-3 py-2 text-sm text-white" />
+          <label class="text-[11px] text-slate-400 font-semibold">Parent Master ID</label>
+          <input id="edit-parent-master" type="text" placeholder="Sub only" class="w-full mt-0.5 rounded-xl bg-slate-800 border border-slate-600 px-3 py-2 text-sm text-white" />
+        </div>
+        <div class="col-span-2 rounded-xl bg-slate-800/60 border border-slate-600 p-3 space-y-2">
+          <label class="text-[11px] text-slate-400 font-semibold">Mob Cash Balance (set / add / reduce)</label>
+          <input id="edit-balance" type="number" step="any" class="w-full rounded-xl bg-slate-900 border border-slate-600 px-3 py-2 text-sm text-white" />
+          <div class="flex flex-wrap gap-2 items-center">
+            <input id="edit-adjust-amt" type="number" min="0" step="any" placeholder="Amount" class="w-28 rounded-lg bg-slate-900 border border-slate-600 px-2 py-1.5 text-xs text-white" />
+            <button type="button" id="btn-add-bal" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold">+ Add</button>
+            <button type="button" id="btn-sub-bal" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-extrabold">− Reduce</button>
+          </div>
+        </div>
+        <div class="col-span-2 rounded-xl bg-slate-800/60 border border-slate-600 p-3 space-y-2">
+          <label class="text-[11px] text-slate-400 font-semibold">Commission Balance (set / add / reduce)</label>
+          <input id="edit-comm" type="number" step="any" class="w-full rounded-xl bg-slate-900 border border-slate-600 px-3 py-2 text-sm text-white" />
+          <div class="flex flex-wrap gap-2 items-center">
+            <input id="edit-adjust-comm" type="number" min="0" step="any" placeholder="Amount" class="w-28 rounded-lg bg-slate-900 border border-slate-600 px-2 py-1.5 text-xs text-white" />
+            <button type="button" id="btn-add-comm" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold">+ Add</button>
+            <button type="button" id="btn-sub-comm" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-extrabold">− Reduce</button>
+          </div>
         </div>
         <div>
           <label class="text-[11px] text-slate-400 font-semibold">Total Deposited</label>
@@ -194,7 +255,6 @@
     </div>
   </div>
 
-  <!-- SINGLE MODULE: Firebase + all admin logic (avoids dynamic-import bugs) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
@@ -225,11 +285,18 @@
     const ADMIN_PASS = "admin@fxbet";
 
     let agentsCache = [];
+    let agentFilter = "all";
+    let commFilter = "all";
 
     function $(id) { return document.getElementById(id); }
 
     function fmt(n) {
       return Number(n || 0).toLocaleString(undefined, { maximumFractionDigits: 2 });
+    }
+
+    function isMasterRole(a) {
+      const r = String((a && a.role) || "sub").toLowerCase();
+      return r === "master" || r === "admin";
     }
 
     function setFbStatus(text, ok) {
@@ -249,7 +316,6 @@
       $("login-screen").classList.remove("hidden");
     }
 
-    // ---- Firebase helpers ----
     async function listAgents() {
       const snap = await getDocs(collection(db, "agents"));
       const list = [];
@@ -278,64 +344,227 @@
       await deleteDoc(doc(db, "agents", username));
     }
 
-    // ---- UI ----
+    function collectPendingCommRequests() {
+      const rows = [];
+      agentsCache.forEach((a) => {
+        const uname = a.username || a.id;
+        const hist = Array.isArray(a.commHistory) ? a.commHistory : [];
+        hist.forEach((item, idx) => {
+          if (!item || !item.isRequestCard) return;
+          const st = item.status || "Pending";
+          if (st !== "Pending") return;
+          rows.push({
+            agentUsername: uname,
+            agentRole: isMasterRole(a) ? "master" : "sub",
+            parentMasterId: a.parentMasterId || "",
+            displayName: a.displayName || uname,
+            idx,
+            reqId: item.reqId || ("IDX-" + idx),
+            mobcashId: item.mobcashId || "-",
+            amount: Number(item.amount) || 0,
+            time: item.time || "",
+            salaryNotice: item.salaryNotice || ""
+          });
+        });
+      });
+      return rows;
+    }
+
+    function renderCommRequests() {
+      const all = collectPendingCommRequests();
+      const filtered = all.filter((r) => {
+        if (commFilter === "master") return r.agentRole === "master";
+        if (commFilter === "sub") return r.agentRole === "sub";
+        return true;
+      });
+      $("stat-pending-comm").textContent = String(all.length);
+
+      const box = $("comm-requests-list");
+      if (!filtered.length) {
+        box.innerHTML = '<div class="text-center text-slate-500 text-sm py-6">No pending ' + (commFilter === "all" ? "" : commFilter + " ") + "commission requests.</div>";
+        return;
+      }
+
+      box.innerHTML = filtered.map((r) => {
+        const roleBadge = r.agentRole === "master"
+          ? '<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-500/20 text-amber-300">MASTER</span>'
+          : '<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-sky-500/20 text-sky-300">SUB</span>';
+        const parentLine = r.agentRole === "sub" && r.parentMasterId
+          ? '<div class="text-[11px] text-slate-400">Under Master: <span class="text-amber-200 font-bold">' + esc(r.parentMasterId) + '</span></div>'
+          : '';
+        return `
+          <div class="rounded-xl bg-slate-800/80 border border-slate-700 p-3.5 space-y-2">
+            <div class="flex items-start justify-between gap-2 flex-wrap">
+              <div class="space-y-1 min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-extrabold text-white">${esc(r.agentUsername)}</span>
+                  ${roleBadge}
+                  <span class="text-[10px] font-bold text-amber-200/90 bg-amber-500/10 px-2 py-0.5 rounded">Pending</span>
+                </div>
+                <div class="text-[11px] text-slate-400">${esc(r.displayName)} • Req: <span class="text-slate-200 font-bold">${esc(r.reqId)}</span></div>
+                ${parentLine}
+                <div class="text-[11px] text-slate-400">Mobcash ID: <span class="text-slate-200 font-semibold">${esc(r.mobcashId)}</span> • ${esc(r.time)}</div>
+              </div>
+              <div class="text-right">
+                <div class="text-lg font-extrabold text-amber-300">Rs. ${fmt(r.amount)}</div>
+                <div class="text-[10px] text-slate-500">Commission WD</div>
+              </div>
+            </div>
+            <div class="flex gap-2 pt-1">
+              <button type="button" class="comm-confirm flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold"
+                data-agent="${escAttr(r.agentUsername)}" data-req="${escAttr(r.reqId)}">✓ Confirm</button>
+              <button type="button" class="comm-reject flex-1 py-2.5 rounded-xl bg-rose-700 hover:bg-rose-600 text-white text-xs font-extrabold"
+                data-agent="${escAttr(r.agentUsername)}" data-req="${escAttr(r.reqId)}">✕ Reject</button>
+            </div>
+          </div>`;
+      }).join("");
+
+      box.querySelectorAll(".comm-confirm").forEach((btn) => {
+        btn.addEventListener("click", () => decideComm(btn.getAttribute("data-agent"), btn.getAttribute("data-req"), "Successful"));
+      });
+      box.querySelectorAll(".comm-reject").forEach((btn) => {
+        btn.addEventListener("click", () => decideComm(btn.getAttribute("data-agent"), btn.getAttribute("data-req"), "Rejected"));
+      });
+    }
+
+    async function decideComm(agentUsername, reqId, decision) {
+      const a = agentsCache.find((x) => String(x.username || x.id) === String(agentUsername));
+      if (!a) return;
+      const hist = Array.isArray(a.commHistory) ? a.commHistory.slice() : [];
+      const item = hist.find((h) => h && h.isRequestCard && String(h.reqId) === String(reqId));
+      if (!item || (item.status || "Pending") !== "Pending") {
+        alert("Request හමු නොවුණා හෝ already processed");
+        return;
+      }
+
+      if (decision === "Successful") {
+        item.status = "Successful";
+      } else {
+        item.status = "Rejected";
+        a.commissionBalance = Number((Number(a.commissionBalance || 0) + Number(item.amount || 0)).toFixed(2));
+      }
+
+      try {
+        await saveAgent(agentUsername, {
+          username: agentUsername,
+          commissionBalance: Number(a.commissionBalance) || 0,
+          commHistory: hist,
+          updatedAt: new Date().toISOString()
+        });
+        await loadAllAgents();
+      } catch (err) {
+        alert("Update failed: " + ((err && err.message) || err));
+      }
+    }
+
+    function esc(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+    function escAttr(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+    }
+
     function renderAgents() {
       const q = (($("search-agent") && $("search-agent").value) || "").trim().toLowerCase();
-      const filtered = agentsCache.filter((a) => {
-        const u = String(a.username || a.id || "").toLowerCase();
-        const n = String(a.displayName || "").toLowerCase();
-        return !q || u.includes(q) || n.includes(q);
-      });
+      let masters = 0, subs = 0;
+      let totalBal = 0, totalComm = 0;
 
-      let totalBal = 0, totalComm = 0, active = 0;
       agentsCache.forEach((a) => {
         totalBal += Number(a.balance) || 0;
         totalComm += Number(a.commissionBalance) || 0;
-        if ((a.status || "active") === "active") active++;
+        if (isMasterRole(a)) masters++; else subs++;
       });
+
       $("stat-agents").textContent = String(agentsCache.length);
-      $("stat-active").textContent = String(active);
+      $("stat-masters").textContent = String(masters);
+      $("stat-subs").textContent = String(subs);
       $("stat-balance").textContent = fmt(totalBal);
-      $("stat-comm").textContent = fmt(totalComm);
+
+      const filtered = agentsCache.filter((a) => {
+        const u = String(a.username || a.id || "").toLowerCase();
+        const n = String(a.displayName || "").toLowerCase();
+        const roleOk =
+          agentFilter === "all" ||
+          (agentFilter === "master" && isMasterRole(a)) ||
+          (agentFilter === "sub" && !isMasterRole(a));
+        const qOk = !q || u.includes(q) || n.includes(q);
+        return roleOk && qOk;
+      });
 
       const list = $("agents-list");
       if (!filtered.length) {
-        list.innerHTML = '<div class="text-center text-slate-500 text-sm py-8">No agents found. Create one above or register from Mob Cash app.</div>';
+        list.innerHTML = '<div class="text-center text-slate-500 text-sm py-8">No agents found.</div>';
+        renderCommRequests();
         return;
       }
 
       list.innerHTML = filtered.map((a) => {
         const uname = String(a.username || a.id || "");
         const st = a.status || "active";
-        const badge = st === "blocked"
+        const master = isMasterRole(a);
+        const statusBadge = st === "blocked"
           ? '<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-rose-500/20 text-rose-300">blocked</span>'
           : '<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300">active</span>';
-        const safeAttr = uname.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+        const roleBadge = master
+          ? '<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-500/20 text-amber-300">MASTER 8%/3%</span>'
+          : '<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-sky-500/20 text-sky-300">SUB 5%/2%</span>';
+        const parentLine = !master && a.parentMasterId
+          ? `<div class="text-[11px] text-amber-200/90">↳ Master: <span class="font-bold">${esc(a.parentMasterId)}</span></div>`
+          : (master ? '<div class="text-[11px] text-slate-500">Top-level Master</div>' : '<div class="text-[11px] text-slate-500">No parent master</div>');
+
+        const underCount = master
+          ? agentsCache.filter((x) => !isMasterRole(x) && String(x.parentMasterId || "").toLowerCase() === uname.toLowerCase()).length
+          : 0;
+        const underLine = master
+          ? `<div class="text-[11px] text-slate-400">Sub agents under this master: <span class="text-sky-300 font-bold">${underCount}</span></div>`
+          : "";
+
         return `
           <div class="rounded-xl bg-slate-800/70 border border-slate-700 p-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div class="space-y-1 min-w-0">
               <div class="flex items-center gap-2 flex-wrap">
-                <span class="font-extrabold text-white">${safeAttr}</span>
-                ${badge}
-                <span class="text-[11px] text-slate-400">${a.eposId || ""}</span>
+                <span class="font-extrabold text-white">${esc(uname)}</span>
+                ${roleBadge}
+                ${statusBadge}
+                <span class="text-[11px] text-slate-400">${esc(a.eposId || "")}</span>
               </div>
-              <div class="text-[11px] text-slate-400">${(a.displayName || "-")} • ${(a.phone || "no phone")}</div>
+              <div class="text-[11px] text-slate-400">${esc(a.displayName || "-")} • ${esc(a.phone || "no phone")}</div>
+              ${parentLine}
+              ${underLine}
               <div class="text-xs text-slate-300 font-semibold">
                 Balance: <span class="text-sky-300">${fmt(a.balance)}</span> •
                 Com: <span class="text-amber-300">${fmt(a.commissionBalance)}</span> •
                 Dep: ${fmt(a.totalDeposited)} • Wd: ${fmt(a.totalWithdrawn)}
               </div>
             </div>
-            <button type="button" data-edit-user="${safeAttr}"
-              class="edit-btn shrink-0 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold">
-              Edit Details
-            </button>
+            <div class="flex flex-col gap-2 shrink-0">
+              <button type="button" data-edit-user="${escAttr(uname)}"
+                class="edit-btn px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold">
+                Edit Details
+              </button>
+              ${st === "blocked"
+                ? `<button type="button" data-unblock-user="${escAttr(uname)}" class="unblock-btn px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">Unblock</button>`
+                : `<button type="button" data-block-user="${escAttr(uname)}" class="block-btn px-4 py-2 rounded-xl bg-rose-700 hover:bg-rose-600 text-white text-xs font-extrabold">Block</button>`
+              }
+            </div>
           </div>`;
       }).join("");
 
       list.querySelectorAll(".edit-btn").forEach((btn) => {
         btn.addEventListener("click", () => openEdit(btn.getAttribute("data-edit-user")));
       });
+      list.querySelectorAll(".block-btn").forEach((btn) => {
+        btn.addEventListener("click", () => setAgentStatus(btn.getAttribute("data-block-user"), "blocked"));
+      });
+      list.querySelectorAll(".unblock-btn").forEach((btn) => {
+        btn.addEventListener("click", () => setAgentStatus(btn.getAttribute("data-unblock-user"), "active"));
+      });
+
+      renderCommRequests();
     }
 
     async function loadAllAgents() {
@@ -349,10 +578,26 @@
         console.error(err);
         list.innerHTML = `<div class="text-center text-rose-400 text-sm py-8 space-y-2">
           <div>Firebase load error</div>
-          <div class="text-[11px] text-slate-400 font-mono break-all">${(err && err.message) || err}</div>
+          <div class="text-[11px] text-slate-400 font-mono break-all">${esc((err && err.message) || err)}</div>
           <div class="text-[11px] text-amber-300">Check Firestore Rules: agents collection must allow read/write</div>
         </div>`;
         setFbStatus("Firebase: error — check Rules", false);
+      }
+    }
+
+    async function setAgentStatus(username, status) {
+      if (!username) return;
+      const label = status === "blocked" ? "Block" : "Unblock";
+      if (!confirm(label + ' agent "' + username + '"?')) return;
+      try {
+        await saveAgent(username, {
+          username: username,
+          status: status,
+          updatedAt: new Date().toISOString()
+        });
+        await loadAllAgents();
+      } catch (err) {
+        alert(label + " failed: " + ((err && err.message) || err));
       }
     }
 
@@ -363,6 +608,8 @@
       $("edit-user-label").value = a.username || a.id;
       $("edit-pass").value = a.password || "";
       $("edit-status").value = a.status || "active";
+      $("edit-role").value = isMasterRole(a) ? "master" : "sub";
+      $("edit-parent-master").value = a.parentMasterId || "";
       $("edit-balance").value = Number(a.balance) || 0;
       $("edit-comm").value = Number(a.commissionBalance) || 0;
       $("edit-dep").value = Number(a.totalDeposited) || 0;
@@ -378,12 +625,27 @@
       $("edit-modal").classList.add("hidden");
     }
 
+    function toggleNewMasterField() {
+      const role = $("new-role").value;
+      const wrap = $("new-master-wrap");
+      if (role === "master") {
+        wrap.classList.add("opacity-40");
+        $("new-master-id").disabled = true;
+        $("new-master-id").value = "";
+      } else {
+        wrap.classList.remove("opacity-40");
+        $("new-master-id").disabled = false;
+      }
+    }
+
     async function createAgent() {
       const u = ($("new-user").value || "").trim();
       const p = ($("new-pass").value || "").trim();
       const bal = Number($("new-bal").value) || 0;
       const name = ($("new-name").value || "").trim();
       const phone = ($("new-phone").value || "").trim();
+      const role = ($("new-role").value || "sub");
+      const parentMasterId = ($("new-master-id").value || "").trim();
       const msg = $("create-msg");
 
       msg.classList.add("hidden");
@@ -405,6 +667,32 @@
         msg.className = "text-xs font-bold text-rose-400";
         msg.classList.remove("hidden");
         return;
+      }
+
+      if (role === "sub" && parentMasterId) {
+        const masterOk = agentsCache.some((a) =>
+          String(a.username || a.id).toLowerCase() === parentMasterId.toLowerCase() && isMasterRole(a)
+        );
+        const existsRemote = await agentExists(parentMasterId);
+        if (!masterOk && !existsRemote) {
+          msg.textContent = "Parent Master ID හමු නොවුණා / Master නොවේ";
+          msg.className = "text-xs font-bold text-rose-400";
+          msg.classList.remove("hidden");
+          return;
+        }
+        if (existsRemote) {
+          const snap = await getDoc(doc(db, "agents", parentMasterId));
+          const data = snap.exists() ? snap.data() : null;
+          if (data && !isMasterRole(data) && String(data.role || "sub") !== "master") {
+            // allow if username is Prakash legacy
+            if (String(parentMasterId).toLowerCase() !== "prakash") {
+              msg.textContent = "එම ID එක Master Agent නොවේ";
+              msg.className = "text-xs font-bold text-rose-400";
+              msg.classList.remove("hidden");
+              return;
+            }
+          }
+        }
       }
 
       const btn = $("btn-create");
@@ -429,16 +717,21 @@
           totalWithdrawn: 0,
           commissionBalance: 0,
           status: "active",
+          role: role,
+          parentMasterId: role === "sub" ? parentMasterId : "",
           displayName: name || u,
           phone: phone,
           eposId: eposId,
           history: [],
           commHistory: [],
+          monthlyCommission: {},
           createdAt: new Date().toISOString(),
           updatedAt: new Date().toISOString()
         });
 
-        msg.textContent = "✓ Agent created: " + u + " (balance " + fmt(bal) + " LKR)";
+        msg.textContent = "✓ " + (role === "master" ? "Master" : "Sub") + " Agent created: " + u +
+          (role === "sub" && parentMasterId ? " (under " + parentMasterId + ")" : "") +
+          " • balance " + fmt(bal) + " LKR";
         msg.className = "text-xs font-bold text-emerald-400";
         msg.classList.remove("hidden");
 
@@ -447,6 +740,9 @@
         $("new-bal").value = "0";
         $("new-name").value = "";
         $("new-phone").value = "";
+        $("new-master-id").value = "";
+        $("new-role").value = "sub";
+        toggleNewMasterField();
 
         await loadAllAgents();
       } catch (err) {
@@ -471,10 +767,14 @@
 
       try {
         const bal = Number($("edit-balance").value) || 0;
+        const role = $("edit-role").value || "sub";
+        const parentMasterId = role === "sub" ? ($("edit-parent-master").value || "").trim() : "";
         const payload = {
           username: username,
           password: $("edit-pass").value,
           status: $("edit-status").value || "active",
+          role: role,
+          parentMasterId: parentMasterId,
           balance: bal,
           commissionBalance: Number($("edit-comm").value) || 0,
           totalDeposited: Number($("edit-dep").value) || 0,
@@ -515,7 +815,7 @@
       }
     }
 
-    // ---- Wire events ----
+    // Events
     $("admin-login-form").addEventListener("submit", (e) => {
       e.preventDefault();
       const u = ($("admin-user").value || "").trim();
@@ -540,17 +840,56 @@
     $("btn-close-edit").addEventListener("click", () => closeEdit());
     $("btn-save-edit").addEventListener("click", () => saveEdit());
     $("btn-delete").addEventListener("click", () => deleteAgent());
+    $("btn-add-bal").addEventListener("click", () => {
+      const cur = Number($("edit-balance").value) || 0;
+      const add = Number($("edit-adjust-amt").value) || 0;
+      $("edit-balance").value = Number((cur + add).toFixed(2));
+    });
+    $("btn-sub-bal").addEventListener("click", () => {
+      const cur = Number($("edit-balance").value) || 0;
+      const sub = Number($("edit-adjust-amt").value) || 0;
+      $("edit-balance").value = Number(Math.max(0, cur - sub).toFixed(2));
+    });
+    $("btn-add-comm").addEventListener("click", () => {
+      const cur = Number($("edit-comm").value) || 0;
+      const add = Number($("edit-adjust-comm").value) || 0;
+      $("edit-comm").value = Number((cur + add).toFixed(2));
+    });
+    $("btn-sub-comm").addEventListener("click", () => {
+      const cur = Number($("edit-comm").value) || 0;
+      const sub = Number($("edit-adjust-comm").value) || 0;
+      $("edit-comm").value = Number(Math.max(0, cur - sub).toFixed(2));
+    });
     $("search-agent").addEventListener("input", () => renderAgents());
+    $("new-role").addEventListener("change", () => toggleNewMasterField());
     $("edit-modal").addEventListener("click", (e) => {
       if (e.target === $("edit-modal")) closeEdit();
     });
 
-    // Seed default agent 2000 if missing
+    document.querySelectorAll(".agent-filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        agentFilter = btn.getAttribute("data-agent-filter") || "all";
+        document.querySelectorAll(".agent-filter-btn").forEach((b) => {
+          b.className = "agent-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300 border border-slate-600";
+        });
+        btn.className = "agent-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500/20 text-amber-200 border border-amber-500/40";
+        renderAgents();
+      });
+    });
+
+    document.querySelectorAll(".comm-filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        commFilter = btn.getAttribute("data-comm-filter") || "all";
+        renderCommRequests();
+      });
+    });
+
+    toggleNewMasterField();
+
     (async () => {
       try {
         setFbStatus("Firebase: connected ✓", true);
-        const exists = await agentExists("2000");
-        if (!exists) {
+        if (!(await agentExists("2000"))) {
           await saveAgent("2000", {
             username: "2000",
             password: "123",
@@ -560,13 +899,39 @@
             totalWithdrawn: 0,
             commissionBalance: 0,
             status: "active",
-            displayName: "Default Agent",
+            role: "sub",
+            parentMasterId: "Prakash",
+            displayName: "Default Sub Agent",
             phone: "",
             eposId: "FX-1185658",
             history: [],
             commHistory: [],
+            monthlyCommission: {},
             updatedAt: new Date().toISOString()
           });
+        }
+        if (!(await agentExists("Prakash"))) {
+          await saveAgent("Prakash", {
+            username: "Prakash",
+            password: "12345",
+            balance: 100000,
+            maxBalanceRef: 100000,
+            totalDeposited: 0,
+            totalWithdrawn: 0,
+            commissionBalance: 0,
+            status: "active",
+            role: "master",
+            parentMasterId: "",
+            displayName: "Prakash Master",
+            phone: "",
+            eposId: "FX-MASTER-01",
+            history: [],
+            commHistory: [],
+            monthlyCommission: {},
+            updatedAt: new Date().toISOString()
+          });
+        } else {
+          await saveAgent("Prakash", { role: "master", password: "12345", updatedAt: new Date().toISOString() });
         }
       } catch (err) {
         console.warn("Seed/connect:", err);
